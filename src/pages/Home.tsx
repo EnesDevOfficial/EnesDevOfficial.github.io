@@ -4,7 +4,7 @@ import { useContent } from '../content'
 
 const ParticleScene = lazy(() => import('../components/ParticleScene'))
 
-class Optional extends Component<{ children: ReactNode }, { failed: boolean }> {
+class HideOnError extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
@@ -34,11 +34,11 @@ export default function Home() {
           )}
         </div>
         {matchMedia('(min-width: 48rem)').matches && (
-          <Optional>
+          <HideOnError>
             <Suspense fallback={null}>
               <ParticleScene />
             </Suspense>
-          </Optional>
+          </HideOnError>
         )}
       </section>
       <section className="content">

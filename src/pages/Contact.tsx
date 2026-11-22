@@ -7,13 +7,14 @@ import { platform } from '../platforms'
 export default function Contact() {
   const { contacts, pages } = useContent()
   const text = pages.contact
+
   return (
     <section className="content contact">
       {text.heading && <h1>{text.heading}</h1>}
       {text.note && <p className="lead">{text.note}</p>}
       {contacts.length ? (
         <ul className="methods">
-          {contacts.map(({ label, value, href, copy: copyable }, i) => {
+          {contacts.map(({ label, value, href, copy }, i) => {
             const { path, mail, style } = platform(`${label} ${value} ${href}`)
             return (
               <li key={i} style={style}>
@@ -22,9 +23,9 @@ export default function Contact() {
                   {label}
                 </span>
                 <strong>{value}</strong>
-                {(copyable || href) && (
+                {(copy || href) && (
                   <div className="row">
-                    {copyable && <CopyButton value={value} label={text.copyButton} done={text.copiedButton} />}
+                    {copy && <CopyButton value={value} label={text.copyButton} copiedLabel={text.copiedButton} />}
                     {href && <ExternalLink className="button" label={text.openButton} href={href} />}
                   </div>
                 )}

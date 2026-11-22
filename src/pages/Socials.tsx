@@ -26,7 +26,7 @@ export default function Socials() {
                   <span className="url">{shortUrl(link.href)}</span>
                 </span>
               </ExternalLink>
-              {link.copy && <CopyButton value={link.href} label={pages.socials.copyButton} done={pages.socials.copiedButton} />}
+              {link.copy && <CopyButton value={link.href} label={pages.socials.copyButton} copiedLabel={pages.socials.copiedButton} />}
             </li>
           )
         })}
